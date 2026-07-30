@@ -1,0 +1,15 @@
+# Environment variables (NEVER commit this — contains your real API key)
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
