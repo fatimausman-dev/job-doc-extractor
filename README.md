@@ -1,8 +1,11 @@
-# Job Description Extractor
+# Document Extractor — v2 (Job Descriptions + Resumes)
 
-A small full-stack tool that turns a messy, unstructured job posting into
-clean structured JSON — role, seniority, required vs. nice-to-have skills,
-salary, location, and remote status — using an LLM (Groq/Llama, OpenAI-compatible).
+A small full-stack tool that turns a messy, unstructured job posting OR
+resume into clean structured JSON, using an LLM (Groq/Llama, OpenAI-compatible).
+
+v2 adds a classification step: the AI first figures out what kind of
+document it's looking at, then routes to the right extraction logic —
+and validates the result before returning it.
 
 Built as part of a "learning prompt engineering in public" series.
 
@@ -71,10 +74,28 @@ The browser never talks to the LLM API directly — it talks to this backend,
 which holds the API key. This is the correct pattern for any real product:
 **never put an API key in frontend code.**
 
+## The v2 pipeline (course 2 concepts, applied)
+
+```
+Step 1 — Classify:  "Is this a job description, resume, or neither?"
+Step 2 — Route:     Pick the extraction prompt that matches the type
+Step 3 — Validate:  Check the result for suspiciously empty required fields
+```
+
+| Course 2 lesson | Where it lives in this code |
+|---|---|
+| Classification | `classify_document()` — the first model call, before anything else |
+| Chaining Prompts | The `if doc_type == ...` branch that picks which prompt runs next |
+| Check Outputs | `validate_result()` — flags incomplete extractions with `_warnings` |
+
+If the input is neither a job description nor a resume, the pipeline stops
+after classification and returns a clear message — it doesn't force a bad
+extraction onto content that doesn't fit either shape.
+
 ## The prompt design
 
-The core of this project isn't the web plumbing — it's the prompt. It asks
-for a strict JSON shape and includes explicit anti-hallucination rules:
+Both extraction prompts ask for a strict JSON shape and include explicit
+anti-hallucination rules:
 
 ```
 Rules:
@@ -99,8 +120,8 @@ that were never actually in the text — a small instruction that matters a lot.
 ## What's next
 
 - Deploy it live (Render/Railway for backend, Vercel/GitHub Pages for frontend)
-- Add prompt chaining: classify document type first, then run the right
-  extraction prompt for it
+- Add a small evaluation set (a handful of sample JDs, resumes, and unrelated
+  text) to test classification accuracy automatically
 - Add a "copy as JSON" button and upload-from-file support
 
 ---

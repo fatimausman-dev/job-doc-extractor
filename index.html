@@ -1,5 +1,3 @@
-
-Index · HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,9 +18,9 @@ Index · HTML
     --accent-dim: #4A3D1A;
     --error: #E5484D;
   }
- 
+
   * { box-sizing: border-box; }
- 
+
   body {
     margin: 0;
     background: var(--bg);
@@ -31,16 +29,16 @@ Index · HTML
     min-height: 100vh;
     padding: 40px 24px;
   }
- 
+
   .wrap {
     max-width: 1100px;
     margin: 0 auto;
   }
- 
+
   header {
     margin-bottom: 32px;
   }
- 
+
   .eyebrow {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12px;
@@ -49,31 +47,31 @@ Index · HTML
     text-transform: uppercase;
     margin-bottom: 8px;
   }
- 
+
   h1 {
     font-size: 28px;
     font-weight: 700;
     margin: 0 0 8px 0;
     letter-spacing: -0.02em;
   }
- 
+
   .subtitle {
     color: var(--text-muted);
     font-size: 15px;
     max-width: 560px;
     line-height: 1.5;
   }
- 
+
   .panes {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
   }
- 
+
   @media (max-width: 800px) {
     .panes { grid-template-columns: 1fr; }
   }
- 
+
   .pane {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -83,7 +81,7 @@ Index · HTML
     display: flex;
     flex-direction: column;
   }
- 
+
   .pane-label {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12px;
@@ -92,7 +90,7 @@ Index · HTML
     letter-spacing: 0.06em;
     margin-bottom: 12px;
   }
- 
+
   textarea {
     flex: 1;
     background: var(--bg);
@@ -106,15 +104,15 @@ Index · HTML
     resize: none;
     outline: none;
   }
- 
+
   textarea:focus {
     border-color: var(--accent);
   }
- 
+
   textarea::placeholder {
     color: var(--text-muted);
   }
- 
+
   .btn {
     margin-top: 14px;
     background: var(--accent);
@@ -128,18 +126,18 @@ Index · HTML
     cursor: pointer;
     transition: opacity 0.15s ease;
   }
- 
+
   .btn:hover { opacity: 0.9; }
   .btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
- 
+
   .btn:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
- 
+
   /* Result pane states */
   .result-empty {
     flex: 1;
@@ -152,7 +150,7 @@ Index · HTML
     padding: 20px;
     line-height: 1.6;
   }
- 
+
   .result-loading {
     flex: 1;
     display: flex;
@@ -161,7 +159,7 @@ Index · HTML
     justify-content: center;
     gap: 12px;
   }
- 
+
   .scan-line {
     width: 60%;
     height: 2px;
@@ -170,7 +168,7 @@ Index · HTML
     overflow: hidden;
     border-radius: 2px;
   }
- 
+
   .scan-line::after {
     content: '';
     position: absolute;
@@ -180,18 +178,18 @@ Index · HTML
     background: var(--accent);
     animation: scan 1.1s ease-in-out infinite;
   }
- 
+
   @keyframes scan {
     0% { left: -30%; }
     100% { left: 100%; }
   }
- 
+
   .loading-text {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12px;
     color: var(--text-muted);
   }
- 
+
   .result-error {
     flex: 1;
     display: flex;
@@ -200,7 +198,7 @@ Index · HTML
     text-align: center;
     padding: 20px;
   }
- 
+
   .error-box {
     border: 1px solid var(--error);
     background: rgba(229, 72, 77, 0.08);
@@ -210,14 +208,14 @@ Index · HTML
     font-size: 14px;
     max-width: 340px;
   }
- 
+
   .error-title {
     font-weight: 600;
     color: var(--error);
     margin-bottom: 6px;
     font-size: 13px;
   }
- 
+
   /* Result fields */
   .field {
     border-bottom: 1px solid var(--border);
@@ -225,14 +223,14 @@ Index · HTML
     opacity: 0;
     animation: fieldIn 0.35s ease forwards;
   }
- 
+
   .field:last-child { border-bottom: none; }
- 
+
   @keyframes fieldIn {
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
   }
- 
+
   .field-label {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
@@ -241,24 +239,24 @@ Index · HTML
     letter-spacing: 0.06em;
     margin-bottom: 5px;
   }
- 
+
   .field-value {
     font-size: 15px;
     color: var(--text);
   }
- 
+
   .field-value.muted {
     color: var(--text-muted);
     font-style: italic;
   }
- 
+
   .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
     margin-top: 4px;
   }
- 
+
   .tag {
     background: var(--surface-raised);
     border: 1px solid var(--border);
@@ -267,7 +265,7 @@ Index · HTML
     padding: 4px 10px;
     border-radius: 20px;
   }
- 
+
   .tag.required {
     border-color: var(--accent-dim);
     background: rgba(240, 180, 41, 0.08);
@@ -276,54 +274,54 @@ Index · HTML
 </style>
 </head>
 <body>
- 
+
 <div class="wrap">
   <header>
-    <div class="eyebrow">Prompt Engineering / Demo</div>
-    <h1>Job Description → Structured Data</h1>
-    <p class="subtitle">Paste a raw, messy job posting on the left. Claude/GPT extracts role, seniority, skills, salary, and location into clean structured data on the right.</p>
+    <div class="eyebrow">Prompt Engineering / Demo — v2</div>
+    <h1>Document → Structured Data</h1>
+    <p class="subtitle">Paste a raw job posting OR resume on the left. The AI first figures out which one it is, then extracts the right fields on the right.</p>
   </header>
- 
+
   <div class="panes">
     <div class="pane">
       <div class="pane-label">Raw input</div>
-      <textarea id="jobInput" placeholder="Paste a job description here...
- 
+      <textarea id="jobInput" placeholder="Paste a job description OR a resume here...
+
 Example:
 We're hiring a Senior Frontend Engineer to join our growing product team. You'll work primarily with React, TypeScript, and Next.js. 5+ years of experience required. Experience with GraphQL and Tailwind is a big plus. This is a remote role, salary range $130k-$160k depending on experience."></textarea>
       <button class="btn" id="extractBtn">Extract structured data</button>
     </div>
- 
+
     <div class="pane">
       <div class="pane-label">Extracted result</div>
       <div id="resultArea">
-        <div class="result-empty">Paste a job description and click extract to see structured output here.</div>
+        <div class="result-empty">Paste a job description or resume and click extract to see structured output here.</div>
       </div>
     </div>
   </div>
 </div>
- 
+
 <script>
   const API_URL = "http://localhost:8080/extract";
- 
+
   const input = document.getElementById("jobInput");
   const btn = document.getElementById("extractBtn");
   const resultArea = document.getElementById("resultArea");
- 
+
   btn.addEventListener("click", async () => {
     const text = input.value.trim();
- 
+
     if (!text) {
       resultArea.innerHTML = `
         <div class="result-error">
           <div class="error-box">
             <div class="error-title">Nothing to extract</div>
-            Paste a job description on the left first.
+            Paste a job description or resume on the left first.
           </div>
         </div>`;
       return;
     }
- 
+
     // Loading state — real UX detail: the API call takes a few seconds,
     // so the user needs feedback that something is happening.
     btn.disabled = true;
@@ -331,25 +329,25 @@ We're hiring a Senior Frontend Engineer to join our growing product team. You'll
     resultArea.innerHTML = `
       <div class="result-loading">
         <div class="scan-line"></div>
-        <div class="loading-text">Reading job description...</div>
+        <div class="loading-text">Reading document...</div>
       </div>`;
- 
+
     try {
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ job_description: text }),
+        body: JSON.stringify({ document_text: text }),
       });
- 
+
       const data = await res.json();
- 
+
       if (!res.ok) {
         // Show the actual backend error message, not a generic failure.
         throw new Error(data.detail || "Something went wrong.");
       }
- 
+
       renderResult(data);
- 
+
     } catch (err) {
       resultArea.innerHTML = `
         <div class="result-error">
@@ -363,8 +361,36 @@ We're hiring a Senior Frontend Engineer to join our growing product team. You'll
       btn.textContent = "Extract structured data";
     }
   });
- 
+
   function renderResult(data) {
+    // Route to the right renderer based on what the backend classified this as.
+    if (data.doc_type === "other") {
+      renderOther(data);
+    } else if (data.doc_type === "resume") {
+      renderResume(data);
+    } else {
+      renderJobDescription(data);
+    }
+  }
+
+  function renderTypeBadge(label) {
+    return `<div class="field" style="animation-delay:0s">
+      <div class="field-label">Detected as</div>
+      <div class="field-value" style="color: var(--accent); font-weight:600;">${label}</div>
+    </div>`;
+  }
+
+  function renderWarnings(warnings) {
+    if (!warnings || warnings.length === 0) return "";
+    const items = warnings.map(w => `<div style="margin-top:4px;">⚠️ ${w}</div>`).join("");
+    return `
+      <div class="field" style="animation-delay:0.42s; border-bottom:none;">
+        <div class="field-label" style="color: var(--error);">Validation warnings</div>
+        <div class="field-value muted">${items}</div>
+      </div>`;
+  }
+
+  function renderJobDescription(data) {
     const fields = [
       { label: "Role", value: data.role_title || "Not specified" },
       { label: "Seniority", value: data.seniority || "unclear" },
@@ -372,21 +398,20 @@ We're hiring a Senior Frontend Engineer to join our growing product team. You'll
       { label: "Location", value: data.location || "Not mentioned" },
       { label: "Work type", value: data.remote || "unclear" },
     ];
- 
-    let html = "";
+
+    let html = renderTypeBadge("Job Description");
     fields.forEach((f, i) => {
       const muted = (f.value === "Not specified" || f.value === "Not mentioned" || f.value === "unclear") ? "muted" : "";
       html += `
-        <div class="field" style="animation-delay:${i * 0.06}s">
+        <div class="field" style="animation-delay:${(i + 1) * 0.06}s">
           <div class="field-label">${f.label}</div>
           <div class="field-value ${muted}">${f.value}</div>
         </div>`;
     });
- 
-    // Skills as tag chips — required skills get the accent treatment
+
     const requiredTags = (data.required_skills || []).map(s => `<span class="tag required">${s}</span>`).join("");
     const niceTags = (data.nice_to_have_skills || []).map(s => `<span class="tag">${s}</span>`).join("");
- 
+
     html += `
       <div class="field" style="animation-delay:0.3s">
         <div class="field-label">Required skills</div>
@@ -396,11 +421,52 @@ We're hiring a Senior Frontend Engineer to join our growing product team. You'll
         <div class="field-label">Nice to have</div>
         <div class="tags">${niceTags || '<span class="field-value muted">None specified</span>'}</div>
       </div>`;
- 
+
+    html += renderWarnings(data._warnings);
     resultArea.innerHTML = html;
   }
+
+  function renderResume(data) {
+    const fields = [
+      { label: "Candidate name", value: data.candidate_name || "Not found" },
+      { label: "Years of experience", value: data.years_experience || "Not mentioned" },
+      { label: "Most recent role", value: data.most_recent_role || "Not mentioned" },
+      { label: "Education", value: data.education || "Not mentioned" },
+      { label: "Location", value: data.location || "Not mentioned" },
+    ];
+
+    let html = renderTypeBadge("Resume");
+    fields.forEach((f, i) => {
+      const muted = (f.value === "Not found" || f.value === "Not mentioned") ? "muted" : "";
+      html += `
+        <div class="field" style="animation-delay:${(i + 1) * 0.06}s">
+          <div class="field-label">${f.label}</div>
+          <div class="field-value ${muted}">${f.value}</div>
+        </div>`;
+    });
+
+    const skillTags = (data.skills || []).map(s => `<span class="tag required">${s}</span>`).join("");
+
+    html += `
+      <div class="field" style="animation-delay:0.36s">
+        <div class="field-label">Skills</div>
+        <div class="tags">${skillTags || '<span class="field-value muted">None specified</span>'}</div>
+      </div>`;
+
+    html += renderWarnings(data._warnings);
+    resultArea.innerHTML = html;
+  }
+
+  function renderOther(data) {
+    resultArea.innerHTML = `
+      <div class="result-error">
+        <div class="error-box">
+          <div class="error-title">Not a job description or resume</div>
+          ${data.message}
+        </div>
+      </div>`;
+  }
 </script>
- 
+
 </body>
 </html>
- 
